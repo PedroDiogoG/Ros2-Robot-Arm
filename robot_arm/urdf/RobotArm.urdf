@@ -104,7 +104,7 @@
 
     <joint name="Elbow_Joint" type="revolute">
         <axis xyz="1 0 0"/>
-        <limit effort="1000.0" lower="2.09" upper="1.0472" velocity="0.3"/>
+        <limit effort="1000.0" lower="1.0472" upper="2.09" velocity="0.3"/>
         <parent link="Upper_Arm"/>
         <child link="Forearm"/>
         <origin rpy="3.14 0 0" xyz="0 0 0.4"/>
@@ -114,14 +114,25 @@
         <hardware>
             <plugin>gazebo_ros2_control/GazeboSystem</plugin>
         </hardware>
-        <joint name="base_to_rotating_base" />
-        <joint name="Shoulder_Joint" />
-        <joint name="Elbow_Joint" />
+        <joint name="base_to_rotating_base">
+            <command_interface name="position"/>
+            <state_interface   name="position"/>
+            <state_interface   name="velocity"/>
+        </joint>
+        <joint name="Shoulder_Joint">
+            <command_interface name="position"/>
+            <state_interface   name="position"/>
+            <state_interface   name="velocity"/>
+        </joint>
+        <joint name="Elbow_Joint">
+            <command_interface name="position"/>
+            <state_interface   name="position"/>
+            <state_interface   name="velocity"/>
+        </joint>
     </ros2_control>
 
     <gazebo>
         <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">    
-            <!-- <robot_param>robot_description</robot_param>  -->
             <robot_param>robot_description</robot_param>
             <parameters>$(find robot_arm)/params/ros2_control.yaml</parameters>
         </plugin>

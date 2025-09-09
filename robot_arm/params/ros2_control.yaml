@@ -1,3 +1,36 @@
 controller_manager:
   ros__parameters:
-    update_rate: 100
+    update_rate: 1000  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    base_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    shoulder_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    elbow_controller:
+      type: forward_command_controller/ForwardCommandController
+
+
+base_controller:
+  ros__parameters:
+    joints:
+      - base_to_rotating_base
+    interface_name: position
+
+
+shoulder_controller:
+  ros__parameters:
+    joints:
+      - Shoulder_Joint
+    interface_name: position
+
+
+elbow_controller:
+  ros__parameters:
+    joints:
+      - Elbow_Joint
+    interface_name: position
